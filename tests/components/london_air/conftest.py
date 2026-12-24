@@ -103,12 +103,42 @@ def london_air_data() -> LondonAirData:
         ),
         status="Low",
     )
+    haringey = Authority(
+        name="Haringey",
+        code="15",
+        centre_latitude="51.60704",
+        centre_longitude="-0.10629",
+        sites=(
+            Site(
+                site_code="HA1",
+                site_name="Haringey Test Site",
+                site_type="Background",
+                latitude="51.60800",
+                longitude="-0.10500",
+                updated=UPDATED,
+                pollutants=(
+                    Pollutant(
+                        code="NO2",
+                        description="Nitrogen Dioxide",
+                        quality="Low",
+                        index="1",
+                        summary="NO2 is Low",
+                        index_source="Measurement",
+                    ),
+                ),
+                status="Low",
+                number_of_pollutants=1,
+            ),
+        ),
+        status="Low",
+    )
     return LondonAirData(
         group_name="London",
         time_to_live=38,
         authorities={
             "Barnet": barnet,
             "City of London": city_of_london,
+            "Haringey": haringey,
             "Merton": merton,
         },
     )
