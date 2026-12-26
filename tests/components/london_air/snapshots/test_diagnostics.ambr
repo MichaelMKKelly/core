@@ -173,6 +173,8 @@
       'time_to_live': 38,
     }),
     'entry_data': dict({
+    }),
+    'entry_options': dict({
       'locations': list([
         'Merton',
       ]),

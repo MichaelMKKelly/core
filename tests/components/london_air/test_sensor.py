@@ -15,6 +15,7 @@ from syrupy.assertion import SnapshotAssertion
 
 from homeassistant.components.london_air.const import (
     CONF_LOCATIONS,
+    CONFIG_ENTRY_VERSION,
     DOMAIN,
     SCAN_INTERVAL,
 )
@@ -85,8 +86,10 @@ async def test_api_failure(
     mock_london_air_client.async_update.side_effect = error
     entry = MockConfigEntry(
         domain=DOMAIN,
-        data={CONF_LOCATIONS: locations},
+        data={},
+        options={CONF_LOCATIONS: locations},
         title="London Air",
+        version=CONFIG_ENTRY_VERSION,
     )
     entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)
@@ -262,7 +265,7 @@ async def test_multiple_yaml_blocks_merge_locations(
 
     entries = hass.config_entries.async_entries(DOMAIN)
     assert len(entries) == 1
-    assert set(entries[0].data[CONF_LOCATIONS]) == {"Merton", "Barnet"}
+    assert set(entries[0].options[CONF_LOCATIONS]) == {"Merton", "Barnet"}
 
     assert hass.states.get("sensor.merton_air_quality") is not None
     assert hass.states.get("sensor.barnet_air_quality") is not None

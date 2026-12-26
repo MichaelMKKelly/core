@@ -56,12 +56,12 @@ async def async_setup_platform(
         if (reason := result["reason"]) == "single_instance_allowed":
             # Additional YAML blocks abort as single-instance; merge their locations.
             entry = hass.config_entries.async_entries(DOMAIN)[0]
-            existing = entry.data[CONF_LOCATIONS]
+            existing = entry.options[CONF_LOCATIONS]
             additional = [loc for loc in config[CONF_LOCATIONS] if loc not in existing]
             if additional:
                 hass.config_entries.async_update_entry(
                     entry,
-                    data={**entry.data, CONF_LOCATIONS: existing + additional},
+                    options={**entry.options, CONF_LOCATIONS: existing + additional},
                 )
                 await hass.config_entries.async_reload(entry.entry_id)
         else:
@@ -105,7 +105,7 @@ async def async_setup_entry(
     """Set up London Air sensors from a config entry."""
     coordinator = entry.runtime_data
     async_add_entities(
-        AirSensor(coordinator, name) for name in entry.data[CONF_LOCATIONS]
+        AirSensor(coordinator, name) for name in entry.options[CONF_LOCATIONS]
     )
 
 

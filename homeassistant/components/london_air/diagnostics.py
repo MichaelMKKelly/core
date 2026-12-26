@@ -15,5 +15,6 @@ async def async_get_config_entry_diagnostics(
     coordinator = entry.runtime_data
     return {
         "entry_data": dict(entry.data),
+        "entry_options": dict(entry.options),
         "data": asdict(coordinator.data),
     }
